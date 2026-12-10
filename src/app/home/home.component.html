@@ -1,1 +1,20 @@
-<p>home works!</p>
+<div class="container color-dark">
+    <div class="col">
+        <p>Metas</p>
+    </div>
+</div>
+<div class="container color-light">
+    <div class="col">
+        <form>
+            <input type="text" class="txt" name="meta" placeholder="Write here one of your life goals..." [(ngModel)]="miMeta.meta"> <br>
+            <input type="submit" class="btn" value="{{ btntxt }}" (click)="AddMeta()">
+        </form>
+    </div>
+
+    <div class="col">
+        <p class="goal-container" *ngFor="let goal of meta;">
+            <input type="submit" class="btn" value="delete" (click)="DeleteMeta(goal.id)">
+            {{goal.meta}}
+        </p>
+    </div> 
+</div>
